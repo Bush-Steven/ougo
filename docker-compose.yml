@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ougo-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ougo
+      POSTGRES_PASSWORD: change_me
+      POSTGRES_DB: ougo
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [ougo_pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ougo"]
+      interval: 5s
+      retries: 10
+volumes:
+  ougo_pgdata:
